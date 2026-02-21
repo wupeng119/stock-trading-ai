@@ -1,0 +1,6 @@
+{
+  "state_dim": 10,
+  "action_dim": 3,
+  "use_dueling": true,
+  "epsilon": 0.6057704364907278
+}

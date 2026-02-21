@@ -1,0 +1,10 @@
+{
+  "base_models": {
+    "lstm": "{'accuracy': 0.5469613259668509, 'auc': 0.4802907119980291, 'f1': 0.7071428571428572}",
+    "transformer": "{'accuracy': 0.5469613259668509, 'auc': 0.4440748952944075, 'f1': 0.7071428571428572}",
+    "lstm_attention": "{'accuracy': 0.5469613259668509, 'auc': 0.5221729490022173, 'f1': 0.6554621848739496}"
+  },
+  "attention_models": {
+    "error": "'DeepModelManager' object has no attribute 'X_train_scaled'"
+  }
+}

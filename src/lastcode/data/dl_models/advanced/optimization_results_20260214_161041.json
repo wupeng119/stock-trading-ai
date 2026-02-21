@@ -1,0 +1,16 @@
+{
+  "base_models": {
+    "lstm": "{'accuracy': 0.48333333333333334, 'auc': 0.48000000000000004, 'f1': 0.5026737967914439}",
+    "transformer": "{'accuracy': 0.5277777777777778, 'auc': 0.4460681114551084, 'f1': 0.0}",
+    "lstm_attention": "{'accuracy': 0.4722222222222222, 'auc': 0.4665015479876161, 'f1': 0.39490445859872614}"
+  },
+  "rl_agent": {
+    "error": "RLTradingAgent.save() takes 1 positional argument but 2 were given"
+  },
+  "attention_models": {
+    "error": "'DeepModelManager' object has no attribute 'X_train_scaled'"
+  },
+  "optimization": {
+    "error": "'DeepModelManager' object has no attribute 'X_train_scaled'"
+  }
+}

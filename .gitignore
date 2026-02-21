@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environment
+venv/
+venv_ml/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment variables
+.env
+.env.local
+
+# Data files (large)
+data/historical_data/
+data/dl_models/
+data/models/*.pkl
+data/ml_models/*.pkl
+data/cache/
+data/fast_cache/
+data/intraday_cache/
+data/cleaned/*.parquet
+data/stock_data.duckdb
+data/stock_data.duckdb.wal
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Backup directories
+cleanup_backup/
+deployment_package_*/
+
+# Reports and charts
+reports/
+charts/
+data/recommendations/
+
+# Model files (large)
+*.h5
+*.hdf5
+*.ckpt
+*.pth

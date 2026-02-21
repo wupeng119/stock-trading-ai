@@ -1,0 +1,110 @@
+# configs/config.yaml
+# 股票多维度预测系统配置文件
+
+# 数据源配置
+data_sources:
+  tushare:
+    token: "你的Tushare Token"
+    enabled: true
+  sina:
+    enabled: true
+  local_data:
+    path: "D:/BaiduNetdiskDownload/"
+    enabled: true
+  
+# 特征工程配置
+features:
+  financial:
+    indicators: ["MA5", "MA10", "MA20", "RSI", "MACD", "KDJ", "BOLL", "ATR"]
+    normalization: true
+  policy:
+    enabled: true
+    sentiment_model: "bert-base-chinese"
+    industry_keywords_path: "data/industry_keywords.json"
+  macro:
+    enabled: true
+    indicators: ["CPI", "PPI", "PMI", "GDP", "社融数据"]
+  sentiment:
+    enabled: true
+    sources: ["news", "social_media", "search_index"]
+  tech:
+    enabled: true
+    keywords_path: "data/tech_keywords.json"
+  
+# 模型配置
+model:
+  architecture: "lstm_transformer"
+  input_dim: 128
+  hidden_dim: 256
+  lstm_layers: 3
+  num_heads: 8
+  transformer_layers: 2
+  dropout_rate: 0.2
+  seq_len: 10
+  predict_days: 3
+  
+# 训练配置
+training:
+  epochs: 200
+  batch_size: 32
+  learning_rate: 0.001
+  patience: 20
+  validation_split: 0.2
+  auto_tune: true
+  n_trials: 30
+  
+# 集成学习配置
+ensemble:
+  n_models: 5
+  weights: "adaptive"  # adaptive, equal, or custom
+  
+# 预测配置
+prediction:
+  default_stocks:
+    - "000001.SZ"
+    - "000002.SZ"
+    - "000858.SZ"
+    - "600036.SH"
+    - "601318.SH"
+  update_interval: 300  # 秒
+  confidence_threshold: 0.6
+  uncertainty_weight: 1.0
+  
+# 回测配置
+backtest:
+  initial_capital: 1000000
+  commission_rate: 0.0003
+  slippage_rate: 0.0001
+  strategy: "threshold"
+  buy_threshold: 0.02
+  sell_threshold: -0.01
+  stop_loss: -0.05
+  take_profit: 0.10
+  default_start_date: "20230101"
+  default_end_date: "20231231"
+  
+# 服务配置
+service:
+  update_interval: 300
+  notification:
+    enabled: true
+    type: "wechat"  # wechat, email, webhook
+    webhook_url: ""
+  monitoring:
+    enabled: true
+    metrics_port: 9090
+    
+# 日志配置
+logging:
+  level: "INFO"
+  file: "logs/stock_predictor.log"
+  max_size_mb: 100
+  backup_count: 10
+  
+# 性能优化
+performance:
+  use_gpu: true
+  num_workers: 4
+  batch_processing: true
+  cache_enabled: true
+  cache_ttl: 3600  # 秒
